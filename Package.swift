@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Lazy", targets: ["Lazy"]),
-
-        .library(name: "Lazy Foundation Integration", targets: ["Lazy Foundation Integration"]),
-        .library(name: "Lazy Test Support", targets: ["Lazy Test Support"]),
+        .library(name: "Lazy", targets: ["Lazy"])
     ],
     dependencies: [],
     targets: [
@@ -24,26 +21,10 @@ let package = Package(
             dependencies: [],
             path: "Sources/Lazy"
         ),
-
-        .target(
-            name: "Lazy Foundation Integration",
-            dependencies: [
-                .target(name: "Lazy")
-            ],
-            path: "Sources/Lazy Foundation Integration"
-        ),
-        .target(
-            name: "Lazy Test Support",
-            dependencies: [
-                .target(name: "Lazy")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Lazy Tests",
             dependencies: [
-                .target(name: "Lazy"),
-                .target(name: "Lazy Test Support"),
+                .target(name: "Lazy")
             ],
             path: "Tests/Lazy Tests"
         ),
