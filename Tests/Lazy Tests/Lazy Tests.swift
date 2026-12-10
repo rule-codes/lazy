@@ -1,4 +1,5 @@
 import Lazy
+import Lazy_Test_Support
 import Testing
 
 enum `Lazy Tests` {}
@@ -90,5 +91,60 @@ extension `Lazy Tests`.`Lazy evaluates its builder on each value access` {
         let owned = Lazy { Token(value: 1) }
         let token = owned.value
         #expect(token.value == 1)
+    }
+}
+
+extension `Lazy Tests` {
+    @Suite
+    struct `Lazy meets its laws` {
+
+        fileprivate static func fail() throws(FactoryError) -> Int {
+            throw .unavailable
+        }
+
+        @Test
+        func `creating a Lazy never runs the builder`() {
+            let value = Lazy<Int, Never>.Laws.deferral { 1 }
+            #expect(value)
+            let failure = Lazy<Int, FactoryError>.Laws.deferral(Self.fail)
+            #expect(failure)
+            let noncopyable = Lazy<Token, Never>.Laws.deferral { Token(value: 1) }
+            #expect(noncopyable)
+        }
+
+        @Test
+        func `every access runs the builder again`() {
+            let call = Lazy<Int, Never>.Laws.repetition({ 1 })
+            #expect(call)
+            let value = Lazy<Int, Never>.Laws.repetition(values: { 1 })
+            #expect(value)
+            let noncopyable = Lazy<Token, Never>.Laws.repetition(values: { Token(value: 1) })
+            #expect(noncopyable)
+            let failure = Lazy<Int, FactoryError>.Laws.repetition(Self.fail)
+            #expect(failure)
+        }
+
+        @Test
+        func `a throwing access leaves nothing behind`() {
+            let copyable = Lazy<Int, FactoryError>.Laws.recovery(.unavailable) { () throws(FactoryError) -> Int in 1 }
+            #expect(copyable)
+            let noncopyable = Lazy<Token, FactoryError>.Laws.recovery(.unavailable) { () throws(FactoryError) -> Token in Token(value: 1) }
+            #expect(noncopyable)
+        }
+
+        @Test
+        func `captured state is shared by all accesses`() {
+            let infallible = Lazy<Int, Never>.Laws.sharing(0) { (count: inout Int) -> Int in
+                count += 1
+                return count
+            }
+            #expect(infallible)
+            let throwing = Lazy<Token, FactoryError>.Laws.sharing(0) { (count: inout Int) throws(FactoryError) -> Token in
+                count += 1
+                if count.isMultiple(of: 2) { throw .unavailable }
+                return Token(value: count)
+            }
+            #expect(throwing)
+        }
     }
 }

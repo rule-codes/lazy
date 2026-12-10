@@ -1,3 +1,4 @@
+@frozen
 public struct Lazy<Value: ~Copyable, FactoryFailure: Swift::Error> {
 
     @usableFromInline
