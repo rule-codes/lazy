@@ -4,6 +4,14 @@ Use this package when you need to pass a computation around as a value and run i
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/lazy", branch: "main")`
+- `.product(name: "Lazy", package: "lazy")`
+- `.product(name: "Lazy Test Support", package: "lazy")`
+
 ## Products
 
 - `Lazy` (library)
@@ -22,6 +30,10 @@ Class: atom.
 ### Lazy
 
 - `Lazy` (struct)
+
+### Lazy_Test_Support
+
+- `Lazy.Laws` (enum)
 
 ## Laws
 
