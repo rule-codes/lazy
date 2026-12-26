@@ -2,7 +2,6 @@ public import Lazy
 
 extension Lazy where Value: ~Copyable {
 
-    @frozen
     public enum Laws {}
 }
 
